@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADDIE Modeli: Uygulama (Implementation) Örnek Olayı</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --accent: #0d9488;
+            --accent-light: #f0fdfa;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --warning-bg: #fffbeb;
+            --warning-border: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 16px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #2563eb);
+            color: white;
+            padding: 24px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header .course-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .badge-recap {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge-action {
+            background-color: var(--accent-light);
+            color: var(--accent);
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: var(--text-main);
+            margin: 12px 0 6px 0;
+        }
+
+        p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.93rem;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .info-box {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin: 12px 0;
+        }
+
+        /* Açılır Cevap Kutuları */
+        details {
+            background-color: var(--primary-light);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+        }
+
+        summary {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--primary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "▼";
+            font-size: 0.75rem;
+            transition: transform 0.2s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #93c5fd;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Öğrenci Çalışma ve Not Alanları */
+        .task-card {
+            border-top: 4px solid var(--accent);
+        }
+
+        .task-card h2 {
+            color: var(--accent);
+        }
+
+        .question-block {
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-block:last-of-type {
+            border-bottom: none;
+            margin-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 95px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            resize: vertical;
+            background-color: #fcfcfc;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-copy {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-copy:active {
+            background-color: #0f766e;
+        }
+
+        .btn-clear {
+            background-color: #e2e8f0;
+            color: var(--text-muted);
+            flex: 0.4;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 24px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="course-tag">Örgütlerde Öğrenme ve Gelişim • Yüksek Lisans</span>
+    <h1>ADDIE Modeli: Uygulama (Implementation) Örnek Olayı</h1>
+    <p>Önceki aşamaları hatırlayalım ve eğitim programını sahaya sürelim.</p>
+</header>
+
+<!-- BAĞLAM -->
+<section class="card">
+    <span class="badge badge-recap">Örnek Olay Bağlamı</span>
+    <h2>Vaka: Ege-Tech Yazılım A.Ş.</h2>
+    <p>180 çalışanı bulunan orta ölçekli bir finansal teknoloji şirketi olan <strong>Ege-Tech</strong>, son 6 ayda hızla büyüyerek hibrit çalışma modeline geçmiştir. Ancak farklı şehirlerden işe alınan yeni yazılımcılar ile kıdemli takım liderleri arasında iletişim kopuklukları ve proje teslim sürelerinde gecikmeler yaşanmaya başlamıştır.</p>
+    <p>İnsan Kaynakları ve Eğitim Birimi, bu sorunu çözmek üzere <strong>ADDIE</strong> modelini temel alan bir gelişim programı başlatmıştır. İlk üç aşamada yapılan çalışmalar aşağıda özetlenmiştir.</p>
+</section>
+
+<!-- 1. AŞAMA: ANALİZ -->
+<section class="card">
+    <span class="badge badge-recap">1. Adım Hatırlatma: Analysis (Analiz)</span>
+    <h2>İhtiyaç Analizinde Neler Yapıldı?</h2>
+    <ul>
+        <li><strong>Örgütsel Analiz:</strong> Şirketin stratejik hedefi, müşteri projelerindeki hata oranını %15 azaltmak ve uzaktan çalışan ekiplerin uyumunu artırmaktır. Bütçe kısıtlıdır; dışarıdan pahalı danışmanlık almak yerine şirket içi kıdemli yöneticilerin (iç eğitmen) sürece dahil edilmesi kararlaştırılmıştır.</li>
+        <li><strong>Görev Analizi:</strong> Takım liderlerinin en çok zorlandığı alanın <em>"çevrimiçi ortamlarda yapıcı performans geri bildirimi vermek ve beklentileri netleştirmek"</em> olduğu belirlenmiştir.</li>
+        <li><strong>Kişi Analizi:</strong> Hedef kitle <strong>24 Takım Lideridir</strong> (14'ü İzmir merkez ofiste, 10'u İstanbul ve Ankara'da uzaktan çalışmaktadır). Liderlerin teknik becerileri çok yüksek ancak yöneticilik/iletişim deneyimleri 2 yılın altındadır. Yoğun sprint (proje) takvimleri nedeniyle uzun eğitimlere katılmaya isteksizdirler.</li>
+    </ul>
+
+    <details>
+        <summary>Hatırlatma Sorusu 1: İhtiyaç analizi bulguları "Uygulama" aşaması için bize hangi kritik ipuçlarını veriyor? (Cevabı Gör)</summary>
+        <div class="answer-content">
+            <strong>Değerlendirme:</strong><br>
+            1. <strong>Coğrafi Dağılım:</strong> Katılımcıların 10'u şehir dışında olduğu için eğitimin tamamen yüz yüze yapılması lojistik ve maliyet engeli yaratır; hibrit veya senkron çevrimiçi bir uygulama şarttır.<br>
+            2. <strong>Zaman Baskısı ve Direnç:</strong> Katılımcılar yoğun iş yükü nedeniyle eğitime isteksiz. Uygulama aşamasında üst yönetimin desteği ve sprint takvimleriyle çakışmayan bir zamanlama planlanmalıdır.<br>
+            3. <strong>İç Eğitmen Kullanımı:</strong> Dış eğitmen yerine şirket içi yöneticiler kullanılacağı için <em>"eğiticinin eğitimi"</em> (Train-the-Trainer) uygulama aşamasının en kritik adımı olacaktır.
+        </div>
+    </details>
+</section>
+
+<!-- 2. AŞAMA: TASARIM -->
+<section class="card">
+    <span class="badge badge-recap">2. Adım Hatırlatma: Design (Tasarım)</span>
+    <h2>Tasarım Aşamasında Neler Kararlaştırıldı?</h2>
+    <ul>
+        <li><strong>Öğrenme Hedefleri (Bloom Taksonomisi):</strong> Eğitimin sonunda takım liderleri; (1) SBI (Durum-Davranış-Etki) geri bildirim modelinin adımlarını açıklayabilecek, (2) zorlayıcı bir çevrimiçi geri bildirim görüşmesini canlandırabilecek (rol oynama) ve (3) ekibiyle aylık gelişim planı oluşturabilecektir.</li>
+        <li><strong>Eğitim Formatı (Harmanlanmış / Blended):</strong> Katılımcıları işten koparmamak için toplam 6 saatlik program ikiye bölünmüştür:
+            <ul>
+                <li><em>Modül 1 (2 Saat - Asenkron):</em> Şirket LMS sistemi üzerinden izlenecek kısa videolar ve okuma metinleri.</li>
+                <li><em>Modül 2 (4 Saat - Canlı Atölye):</em> Zoom üzerinden küçük gruplarla (8'er kişilik 3 oturum) yapılacak etkileşimli rol oynama (role-play) atölyesi.</li>
+            </ul>
+        </li>
+        <li><strong>Değerlendirme Planı:</strong> Modül 1 sonunda kısa bir bilgi testi, Modül 2'de ise gözlemci kontrol listesiyle rol oynama değerlendirmesi planlanmıştır.</li>
+    </ul>
+
+    <details>
+        <summary>Hatırlatma Sorusu 2: Tasarım kararları uygulama aşamasındaki hazırlıkları nasıl şekillendirir? (Cevabı Gör)</summary>
+        <div class="answer-content">
+            <strong>Değerlendirme:</strong><br>
+            Programın <strong>harmanlanmış (blended)</strong> tasarlanması, uygulama aşamasında iki farklı ortamın yönetimini gerektirir: Birincisi <strong>LMS altyapısının</strong> ve erişim yetkilerinin sorunsuz çalışması; ikincisi ise Zoom üzerinden <strong>ara odalarda (breakout rooms)</strong> rol oynama yaptıracak iç eğitmenlerin dijital kolaylaştırıcılık (facilitation) becerilerine sahip olmasıdır. Ayrıca Modül 1 tamamlanmadan Modül 2'ye gelinmemesi için ön koşul takibi gerekir.
+        </div>
+    </details>
+</section>
+
+<!-- 3. AŞAMA: GELİŞTİRME -->
+<section class="card">
+    <span class="badge badge-recap">3. Adım Hatırlatma: Development (Geliştirme)</span>
+    <h2>Geliştirme Aşamasında Neler Üretildi?</h2>
+    <ul>
+        <li><strong>İçerik Üretimi:</strong> İK ekibi, 4 adet 10 dakikalık mikro-öğrenme videosu çekmiş ve bunları şirketin mevcut LMS platformuna yüklemiştir.</li>
+        <li><strong>Uygulama Materyalleri:</strong> Canlı atölyede kullanılmak üzere Ege-Tech'in gerçek yazılım projelerinden uyarlanmış 6 adet <em>"zorlu geri bildirim senaryo kartı"</em> ve eğitmenler için adım adım zaman çizelgeli bir <em>Eğitmen Rehberi (Facilitator Guide)</em> hazırlanmıştır.</li>
+        <li><strong>Pilot Test:</strong> Materyaller 3 gönüllü kıdemli yazılımcı ile test edilmiş; videolardaki ses kalitesi düzeltilmiş ve senaryo kartlarındaki teknik jargon sadeleştirilmiştir.</li>
+    </ul>
+
+    <details>
+        <summary>Hatırlatma Sorusu 3: Geliştirme aşamasında yapılan "Pilot Test" neden tek başına yeterli değildir? (Cevabı Gör)</summary>
+        <div class="answer-content">
+            <strong>Değerlendirme:</strong><br>
+            Pilot test materyallerin teknik olarak çalıştığını ve anlaşılır olduğunu doğrular; ancak 24 takım liderinin gerçek iş temposu içinde eğitime katılıp katılmayacağını, iç eğitmenlerin canlı oturumu yönetme yetkinliğini ve yöneticilerin bu eğitime ne kadar alan açacağını garanti etmez. İşte bu noktada <strong>Uygulama (Implementation)</strong> aşaması devreye girer.
+        </div>
+    </details>
+</section>
+
+<!-- 4. AŞAMA: UYGULAMA (ÖĞRENCİ GÖREVİ) -->
+<section class="card task-card">
+    <span class="badge badge-action">4. Adım: Sizin Göreviniz • Implementation (Uygulama)</span>
+    <h2>Eğitimi Sahaya Sürme Planı</h2>
+    <p>Geliştirme aşaması bitti ve tüm materyaller hazır. Gelecek ay eğitimi 24 takım liderine uygulayacaksınız. Ancak İK ekibi olarak şu somut risklerle karşı karşıyasınız:</p>
+    
+    <div class="info-box">
+        <strong>Sahadaki Mevcut Durum ve Riskler:</strong>
+        <ul>
+            <li>İç eğitmen olarak seçilen 3 Kıdemli Mühendislik Müdürü konuya hakim ama daha önce hiç çevrimiçi etkileşimli eğitim (özellikle rol oynama) yönetmemişler.</li>
+            <li>Takım liderlerinin bağlı olduğu Direktörler, <em>"Zaten proje teslim tarihlerimiz sıkışık, liderler 4 saatlik atölyeye katılırsa işler aksar"</em> diyerek mesafeli duruyor.</li>
+            <li>Şirketin LMS sistemi bugüne kadar sadece zorunlu İSG videoları için kullanılmış; çalışanlar sisteme girmeye alışkın değil.</li>
+        </ul>
+    </div>
+
+    <p><em>Aşağıdaki 3 soruyu ADDIE'nin <strong>Uygulama (Implementation)</strong> aşaması ilkelerine göre yanıtlayın. Notlarınız tarayıcınızda otomatik olarak saklanır; ders sonunda kopyalayabilirsiniz.</em></p>
+
+    <div class="question-block">
+        <label for="q1">1. Eğiticilerin Hazırlanması (Train-the-Trainer): İç eğitmen olarak görev yapacak 3 Kıdemli Mühendislik Müdürünü hem içeriğe hem de çevrimiçi rol oynama (facilitation) sürecine nasıl hazırlarsınız?</label>
+        <textarea id="q1" placeholder="Örn: Eğitmen rehberinin üzerinden geçme, prova oturumu yapma, teknik destek planı..."></textarea>
+    </div>
+
+    <div class="question-block">
+        <label for="q2">2. Katılımcıların ve Yönetimin Hazırlanması: Direktörlerin direncini kırmak ve 24 takım liderinin hem LMS videolarını zamanında izlemesini hem de canlı atölyeye aktif katılımını sağlamak için hangi adımları atarsınız?</label>
+        <textarea id="q2" placeholder="Örn: İletişim stratejisi, takvimleme, ön koşul hatırlatmaları, üst yönetim sponsorluğu..."></textarea>
+    </div>
+
+    <div class="question-block">
+        <label for="q3">3. Öğrenme Ortamı ve Lojistik Planlama: Uygulama gününde teknik aksaklık yaşanmaması ve öğrenme transferinin desteklenmesi için eğitim öncesi, sırası ve hemen sonrasında hangi operasyonel kontrolleri yaparsınız?</label>
+        <textarea id="q3" placeholder="Örn: LMS erişim testi, grup dağılımı (8'er kişilik 3 oturum), teknik moderatör ataması..."></textarea>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-copy" onclick="copyNotes()">Notlarımı Panoya Kopyala</button>
+        <button class="btn-clear" onclick="clearNotes()">Temizle</button>
+    </div>
+</section>
+
+<div id="toast" class="toast">Notlarınız panoya kopyalandı!</div>
+
+<footer>
+    ADDIE Öğretim Tasarımı Modeli • Ders İçi Uygulama Materyali
+</footer>
+
+<script>
+    const fields = ['q1', 'q2', 'q3'];
+
+    // Sayfa yüklendiğinde kaydedilmiş notları geri getir
+    window.addEventListener('DOMContentLoaded', () => {
+        fields.forEach(id => {
+            const saved = localStorage.getItem('addie_impl_' + id);
+            if (saved) {
+                document.getElementById(id).value = saved;
+            }
+        });
+    });
+
+    // Yazdıkça otomatik kaydet
+    fields.forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+            localStorage.setItem('addie_impl_' + id, e.target.value);
+        });
+    });
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }
+
+    function copyNotes() {
+        const q1 = document.getElementById('q1').value.trim();
+        const q2 = document.getElementById('q2').value.trim();
+        const q3 = document.getElementById('q3').value.trim();
+
+        if (!q1 && !q2 && !q3) {
+            showToast("Henüz bir not yazmadınız.");
+            return;
+        }
+
+        const formattedText = 
+`ADDIE MODELİ - UYGULAMA (IMPLEMENTATION) ÇALIŞMASI
+Vaka: Ege-Tech Yazılım A.Ş.
+
+1. Eğiticilerin Hazırlanması:
+${q1 || "(Yanıt girilmedi)"}
+
+2. Katılımcıların ve Yönetimin Hazırlanması:
+${q2 || "(Yanıt girilmedi)"}
+
+3. Öğrenme Ortamı ve Lojistik Planlama:
+${q3 || "(Yanıt girilmedi)"}`;
+
+        navigator.clipboard.writeText(formattedText).then(() => {
+            showToast("Tüm notlarınız panoya kopyalandı!");
+        }).catch(() => {
+            showToast("Kopyalama başarısız oldu, metni seçerek kopyalayabilirsiniz.");
+        });
+    }
+
+    function clearNotes() {
+        if (confirm("Yazdığınız tüm notlar silinecek. Emin misiniz?")) {
+            fields.forEach(id => {
+                document.getElementById(id).value = '';
+                localStorage.removeItem('addie_impl_' + id);
+            });
+            showToast("Notlar temizlendi.");
+        }
+    }
+</script>
+
+</body>
+</html>
