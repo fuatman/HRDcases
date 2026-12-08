@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADDIE Değerlendirme Aşaması: Kirkpatrick & Phillips ROI Modeli</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-soft: #eff6ff;
+            --accent: #0d9488;
+            --accent-soft: #f0fdfa;
+            --purple: #6d28d9;
+            --purple-soft: #f5f3ff;
+            --amber: #b45309;
+            --amber-soft: #fffbeb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding: 14px;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+            color: white;
+            padding: 22px 18px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.35rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            font-size: 0.88rem;
+            opacity: 0.92;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 0.98rem;
+            margin-bottom: 6px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+        }
+
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .kpi-box {
+            background: var(--primary-soft);
+            padding: 10px 8px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #dbeafe;
+        }
+
+        .kpi-box strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--primary);
+        }
+
+        .kpi-box span {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Hızlı Eşleştirme Mini Kontrolü */
+        .quiz-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .quiz-item p {
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+
+        .q-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 7px 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+        .q-btn.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .q-btn.wrong {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+
+        .feedback-msg {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Dinamik Sekme Çubuğu (Kirkpatrick 1-5) */
+        .tabs-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 9px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+        }
+
+        .tab-btn.active.roi-tab {
+            background: var(--purple);
+            border-color: var(--purple);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .metric-card {
+            background: var(--accent-soft);
+            border: 1px solid #ccfbf1;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .metric-card.warn {
+            background: var(--amber-soft);
+            border-color: #fde68a;
+        }
+
+        .metric-card.roi {
+            background: var(--purple-soft);
+            border-color: #ddd6fe;
+        }
+
+        .metric-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .metric-card.warn .metric-val {
+            color: var(--amber);
+        }
+
+        .metric-card.roi .metric-val {
+            color: var(--purple);
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .evidence-box {
+            background: #f8fafc;
+            border-left: 3px solid var(--primary);
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            border-radius: 0 8px 8px 0;
+            margin: 10px 0;
+        }
+
+        label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 12px 0 6px 0;
+            color: var(--text);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 85px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        /* ROI Hesaplayıcı */
+        .roi-calc {
+            background: var(--purple-soft);
+            border: 1px solid #ddd6fe;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .roi-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .roi-inputs input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #c4b5fd;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .roi-result {
+            font-weight: 700;
+            color: var(--purple);
+            font-size: 0.95rem;
+            text-align: center;
+            padding-top: 6px;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-main {
+            flex: 1;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: var(--muted);
+            border: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 9px 18px;
+            border-radius: 20px;
+            font-size: 0.84rem;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <span class="tag">ADDIE: Evaluation • Kirkpatrick & Phillips Modeli</span>
+    <h1>Eğitim Değerlendirme Örnek Olayı</h1>
+    <p>Sahadan gelen bulguları 5 düzeyde analiz edin ve programın etkinliğini yargılayın.</p>
+</header>
+
+<!-- VAKA ÖZETİ -->
+<section class="card">
+    <h2>Vaka: Anadolu Perakende A.Ş.</h2>
+    <p>Türkiye genelinde 65 mağazası bulunan <strong>Anadolu Perakende A.Ş.</strong>, artan müşteri şikayetleri ve düşen tekrar alışveriş oranları nedeniyle <strong>40 Mağaza Yöneticisine</strong> yönelik 2 günlük yoğun bir <em>"Müşteri Deneyimi ve Şikayet Yönetimi (L.A.S.T. Tekniği)"</em> eğitimi düzenlemiştir.</p>
+    <p>Eğitimin üzerinden <strong>3 ay geçmiştir</strong>. İK ve Eğitim Birimi, programın işe yarayıp yaramadığını ölçmek için çeşitli veriler toplamıştır.</p>
+    <div class="kpi-row">
+        <div class="kpi-box"><strong>40 Kişi</strong><span>Mağaza Yöneticisi</span></div>
+        <div class="kpi-box"><strong>160.000 ₺</strong><span>Toplam Maliyet</span></div>
+        <div class="kpi-box"><strong>3 Ay</strong><span>İzleme Süresi</span></div>
+    </div>
+</section>
+
+<!-- 1. BÖLÜM: HIZLI KAVRAM KONTROLÜ -->
+<section class="card">
+    <h2>Adım 1: Hangi Veri Hangi Düzeye Ait?</h2>
+    <p style="font-size:0.85rem; color:var(--muted);">Aşağıdaki ölçüm araçlarının Kirkpatrick modelinde hangi düzeye karşılık geldiğini seçerek bilginizi yoklayın:</p>
+
+    <div class="quiz-item" data-correct="2">
+        <p>1. Eğitim sonunda yapılan "L.A.S.T. tekniği rol oynama simülasyonu" puanları:</p>
+        <div class="quiz-options">
+            <button class="q-btn" onclick="checkQuiz(this, 1)">Düzey 1: Tepki</button>
+            <button class="q-btn" onclick="checkQuiz(this, 2)">Düzey 2: Öğrenme</button>
+            <button class="q-btn" onclick="checkQuiz(this, 3)">Düzey 3: Davranış</button>
+            <button class="q-btn" onclick="checkQuiz(this, 4)">Düzey 4: Sonuçlar</button>
+        </div>
+        <div class="feedback-msg"></div>
+    </div>
+
+    <div class="quiz-item" data-correct="3">
+        <p>2. Eğitimden 2 ay sonra bölge müdürlerinin mağaza ziyaretlerinde doldurduğu gözlem formu:</p>
+        <div class="quiz-options">
+            <button class="q-btn" onclick="checkQuiz(this, 1)">Düzey 1: Tepki</button>
+            <button class="q-btn" onclick="checkQuiz(this, 2)">Düzey 2: Öğrenme</button>
+            <button class="q-btn" onclick="checkQuiz(this, 3)">Düzey 3: Davranış</button>
+            <button class="q-btn" onclick="checkQuiz(this, 4)">Düzey 4: Sonuçlar</button>
+        </div>
+        <div class="feedback-msg"></div>
+    </div>
+
+    <div class="quiz-item" data-correct="4">
+        <p>3. Müşteri hizmetleri merkezine taşınan şikayet sayısındaki %22'lik düşüş:</p>
+        <div class="quiz-options">
+            <button class="q-btn" onclick="checkQuiz(this, 1)">Düzey 1: Tepki</button>
+            <button class="q-btn" onclick="checkQuiz(this, 2)">Düzey 2: Öğrenme</button>
+            <button class="q-btn" onclick="checkQuiz(this, 3)">Düzey 3: Davranış</button>
+            <button class="q-btn" onclick="checkQuiz(this, 4)">Düzey 4: Sonuçlar</button>
+        </div>
+        <div class="feedback-msg"></div>
+    </div>
+</section>
+
+<!-- 2. BÖLÜM: DİNAMİK SEKME PANELİ -->
+<section class="card">
+    <h2>Adım 2: 5 Düzeyli Vaka Bulgularını Analiz Edin</h2>
+    <p style="font-size:0.85rem; color:var(--muted);">Sekmelere dokunarak her düzeydeki saha bulgusunu inceleyin ve kendi eleştirel yorumunuzu yazın:</p>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab(0, this)">1. Tepki</button>
+        <button class="tab-btn" onclick="openTab(1, this)">2. Öğrenme</button>
+        <button class="tab-btn" onclick="openTab(2, this)">3. Davranış</button>
+        <button class="tab-btn" onclick="openTab(3, this)">4. Sonuçlar</button>
+        <button class="tab-btn roi-tab" onclick="openTab(4, this)">5. ROI (Phillips)</button>
+    </div>
+
+    <!-- DÜZEY 1 -->
+    <div class="tab-panel active" id="panel-0">
+        <h3>Düzey 1: Tepki (Reaction) Bulguları</h3>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-val">4,7 / 5,0</div>
+                <div class="metric-label">Genel Memnuniyet Puanı (%95 katılım)</div>
+            </div>
+            <div class="metric-card warn">
+                <div class="metric-val">3,6 / 5,0</div>
+                <div class="metric-label">"Mağaza gerçekleriyle uyum" maddesi</div>
+            </div>
+        </div>
+        <div class="evidence-box">
+            <strong>Katılımcı Yorumu:</strong> <em>"Eğitmen çok enerjikti ve otel ortamı harikaydı. Ancak vaka örnekleri sakin mağazalara göre yazılmış; hafta sonu kasa kuyruğunda bu adımları uygulamak zor."</em>
+        </div>
+        <label for="note-1">Sizin Değerlendirmeniz (Düzey 1): Yüksek memnuniyete rağmen gözden kaçmaması gereken uyarı sinyali nedir?</label>
+        <textarea id="note-1" placeholder="Beğeni (satisfaction) ile işle ilgililik (relevance) farkını yorumlayın..."></textarea>
+    </div>
+
+    <!-- DÜZEY 2 -->
+    <div class="tab-panel" id="panel-1">
+        <h3>Düzey 2: Öğrenme (Learning) Bulguları</h3>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-val">54 → 88</div>
+                <div class="metric-label">Ön-Test / Son-Test Bilgi Puanı</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">%85 Başarı</div>
+                <div class="metric-label">Rol Oynama Simülasyon Yeterliliği</div>
+            </div>
+        </div>
+        <div class="evidence-box">
+            <strong>Eğitmen Gözlemi:</strong> Katılımcıların neredeyse tamamı L.A.S.T. (Dinle, Özür Dile, Çöz, Teşekkür Et) adımlarını ezberlemiş ve sınıf içi canlandırmalarda öfkeli müşteri profilini başarıyla sakinleştirmiştir.
+        </div>
+        <label for="note-2">Sizin Değerlendirmeniz (Düzey 2): Bu veriler eğitimin tasarım ve öğretim kalitesi hakkında ne kanıtlar?</label>
+        <textarea id="note-2" placeholder="Bilgi ve beceri kazanımı gerçekleşmiş mi? Yorumunuzu yazın..."></textarea>
+    </div>
+
+    <!-- DÜZEY 3 -->
+    <div class="tab-panel" id="panel-2">
+        <h3>Düzey 3: Davranış (Behavior) Bulguları</h3>
+        <div class="metric-grid">
+            <div class="metric-card warn">
+                <div class="metric-val">%42</div>
+                <div class="metric-label">Tekniği Mağazada Düzenli Uygulayan Oranı</div>
+            </div>
+            <div class="metric-card warn">
+                <div class="metric-val">%58</div>
+                <div class="metric-label">Eski Alışkanlıklara Dönen Yönetici Oranı</div>
+            </div>
+        </div>
+        <div class="evidence-box">
+            <strong>2 Ay Sonraki Gizli Müşteri ve Görüşme Bulguları:</strong> Yöneticiler tekniği uygulamama gerekçesi olarak şunları belirtmiştir: (1) 500 TL üzeri ürün değişimlerinde merkezden onay bekleme zorunluluğu, (2) Personel eksikliği nedeniyle yöneticilerin kasada/depoda çalışması, (3) Bölge müdürlerinin haftalık toplantılarda sadece satış cirosunu sorması.
+        </div>
+        <label for="note-3">Sizin Değerlendirmeniz (Düzey 3): Öğrenme yüksekken davranış değişimi neden %42'de kaldı? Sorun eğitimde mi, sistemde mi?</label>
+        <textarea id="note-3" placeholder="İşe transfer (transfer of training) engellerini analiz edin..."></textarea>
+    </div>
+
+    <!-- DÜZEY 4 -->
+    <div class="tab-panel" id="panel-3">
+        <h3>Düzey 4: Sonuçlar (Results) Bulguları</h3>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-val">-%22</div>
+                <div class="metric-label">Merkeze Taşınan Şikayet Oranı</div>
+            </div>
+            <div class="metric-card warn">
+                <div class="metric-val">+6 Puan</div>
+                <div class="metric-label">Net Tavsiye Skoru (Hedef: +15 puan)</div>
+            </div>
+        </div>
+        <div class="evidence-box">
+            <strong>Dikkat Edilmesi Gereken Kritik Not:</strong> Eğitimin uygulandığı aynı 3 aylık dönemde pazarlama departmanı tüm mağazalarda geçerli <em>"Mobil Uygulamaya Özel %20 İndirim Kampanyası"</em> başlatmıştır. Kontrol grubu (eğitim almayan mağaza) oluşturulmamıştır.
+        </div>
+        <label for="note-4">Sizin Değerlendirmeniz (Düzey 4): Elde edilen kurumsal sonuçları neden doğrudan ve tamamen eğitime bağlayamayız?</label>
+        <textarea id="note-4" placeholder="Dışsal değişkenler (izolasyon sorunu) ve hedef sapması üzerine yorumunuz..."></textarea>
+    </div>
+
+    <!-- DÜZEY 5 -->
+    <div class="tab-panel" id="panel-4">
+        <h3>Düzey 5: Yatırımın Geri Dönüşü (Phillips ROI)</h3>
+        <div class="metric-grid">
+            <div class="metric-card roi">
+                <div class="metric-val">160.000 ₺</div>
+                <div class="metric-label">Toplam Eğitim Maliyeti</div>
+            </div>
+            <div class="metric-card roi">
+                <div class="metric-val">240.000 ₺</div>
+                <div class="metric-label">Eğitime İzole Edilen 3 Aylık Fayda</div>
+            </div>
+        </div>
+        <div class="evidence-box">
+            <strong>Finansal Veri Notu:</strong> Şikayetlerin mağazada çözülmesiyle çağrı merkezi iş yükü azalmış ve müşteri kaybı önlenmiştir. Muhafazakar bir izolasyon tahminiyle 3 aylık net parasal katkı <strong>240.000 ₺</strong> olarak hesaplanmıştır.
+        </div>
+
+        <div class="roi-calc">
+            <strong style="font-size:0.85rem; color:var(--purple);">Hızlı ROI Hesaplayıcı (Değerleri Test Edin):</strong>
+            <div class="roi-inputs" style="margin-top:6px;">
+                <div>
+                    <span style="font-size:0.75rem;">Parasal Fayda (₺)</span>
+                    <input type="number" id="benefit-in" value="240000" oninput="calcROI()">
+                </div>
+                <div>
+                    <span style="font-size:0.75rem;">Toplam Maliyet (₺)</span>
+                    <input type="number" id="cost-in" value="160000" oninput="calcROI()">
+                </div>
+            </div>
+            <div class="roi-result" id="roi-output">Net Fayda: 80.000 ₺ | ROI: %50,0</div>
+        </div>
+
+        <label for="note-5">Sizin Nihai Kararınız (Düzey 5 & ADDIE Revizyonu): Üst yönetime bu eğitimi sürdürmek ve geliştirmek için nasıl bir rapor sunarsınız?</label>
+        <textarea id="note-5" placeholder="ROI sonucunu ve Düzey 3'teki engeller çözülürse oluşacak potansiyeli yorumlayın..."></textarea>
+    </div>
+
+    <div class="action-bar">
+        <button class="btn-main" onclick="copyAllNotes()">Tüm Analiz Notlarımı Kopyala</button>
+        <button class="btn-reset" onclick="resetAll()">Sıfırla</button>
+    </div>
+</section>
+
+<div id="toast" class="toast">Notlar panoya kopyalandı!</div>
+
+<script>
+    // Mini Eşleştirme Kontrolü
+    function checkQuiz(btn, selected) {
+        const container = btn.closest('.quiz-item');
+        const correct = parseInt(container.getAttribute('data-correct'));
+        const buttons = container.querySelectorAll('.q-btn');
+        const msg = container.querySelector('.feedback-msg');
+
+        buttons.forEach(b => {
+            b.classList.remove('correct', 'wrong');
+        });
+
+        msg.style.display = 'block';
+        if (selected === correct) {
+            btn.classList.add('correct');
+            msg.style.color = '#15803d';
+            msg.textContent = '✓ Doğru! İlgili düzeyin temel ölçüm kriteriyle örtüşüyor.';
+        } else {
+            btn.classList.add('wrong');
+            msg.style.color = '#b91c1c';
+            msg.textContent = '✕ Tekrar düşünün: Bu veri eğitimin hangi aşamadaki etkisini gösteriyor?';
+        }
+    }
+
+    // Sekme Geçişleri
+    function openTab(index, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + index).classList.add('active');
+    }
+
+    // ROI Hesaplama
+    function calcROI() {
+        const benefit = parseFloat(document.getElementById('benefit-in').value) || 0;
+        const cost = parseFloat(document.getElementById('cost-in').value) || 0;
+        const out = document.getElementById('roi-output');
+
+        if (cost <= 0) {
+            out.textContent = "Maliyet 0'dan büyük olmalıdır.";
+            return;
+        }
+        const net = benefit - cost;
+        const roi = ((net / cost) * 100).toFixed(1).replace('.', ',');
+        out.textContent = `Net Fayda: ${net.toLocaleString('tr-TR')} ₺ | ROI: %${roi}`;
+    }
+
+    // Notları Otomatik Kaydetme (localStorage)
+    const noteIds = ['note-1', 'note-2', 'note-3', 'note-4', 'note-5'];
+    window.addEventListener('DOMContentLoaded', () => {
+        noteIds.forEach(id => {
+            const saved = localStorage.getItem('kp_eval_' + id);
+            if (saved) document.getElementById(id).value = saved;
+        });
+    });
+
+    noteIds.forEach(id => {
+        document.getElementById(id).addEventListener('input', (e) => {
+            localStorage.setItem('kp_eval_' + id, e.target.value);
+        });
+    });
+
+    function showToast(text) {
+        const t = document.getElementById('toast');
+        t.textContent = text;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function copyAllNotes() {
+        const labels = [
+            "Düzey 1 (Tepki)",
+            "Düzey 2 (Öğrenme)",
+            "Düzey 3 (Davranış)",
+            "Düzey 4 (Sonuçlar)",
+            "Düzey 5 (Phillips ROI & Karar)"
+        ];
+        let output = "KIRKPATRICK & PHILLIPS ROI DEĞERLENDİRME ANALİZİ\nVaka: Anadolu Perakende A.Ş.\n\n";
+        let hasContent = false;
+
+        noteIds.forEach((id, i) => {
+            const val = document.getElementById(id).value.trim();
+            if (val) hasContent = true;
+            output += `${labels[i]}:\n${val || "(Not girilmedi)"}\n\n`;
+        });
+
+        if (!hasContent) {
+            showToast("Kopyalamak için en az bir alana not yazın.");
+            return;
+        }
+
+        navigator.clipboard.writeText(output.trim()).then(() => {
+            showToast("Tüm değerlendirme notlarınız kopyalandı!");
+        });
+    }
+
+    function resetAll() {
+        if (confirm("Yazdığınız tüm notlar silinecek. Onaylıyor musunuz?")) {
+            noteIds.forEach(id => {
+                document.getElementById(id).value = '';
+                localStorage.removeItem('kp_eval_' + id);
+            });
+            showToast("Notlar temizlendi.");
+        }
+    }
+</script>
+
+</body>
+</html>
